@@ -1,28 +1,16 @@
-﻿
-# Virtual environments
-venv/
+﻿venv/
 .venv/
-
-# Python cache
 __pycache__/
 *.pyc
-
-# Environment variables
-.env
-
-# Jupyter
 .ipynb_checkpoints/
-
-# Ignore all datasets
+.vscode/
+.env
 data/
-
-# Keep folder structure
 !data/
 data/*
 !data/raw/
 !data/processed/
 !data/raw/.gitkeep
 !data/processed/.gitkeep
-
-# Editor settings
-.vscode/
+*.db
+*.sqlite
