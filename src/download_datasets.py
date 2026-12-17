@@ -10,6 +10,8 @@ from urllib3.util.retry import Retry
 csv.field_size_limit(min(sys.maxsize, 2**31 - 1))
 
 BASE_URL = "https://clinicaltrials.gov/api/v2/studies"
+PAGE_SIZE = 100
+REQUEST_TIMEOUT = (10, 180)
 FILTER_EXPR = (
     "AREA[StudyType]INTERVENTIONAL AND "
     "(AREA[Phase]PHASE2 OR AREA[Phase]PHASE3) AND "
@@ -23,8 +25,11 @@ def create_session() -> requests.Session:
         "Accept": "application/json, text/csv, */*",
     })
     retries = Retry(
-        total=5,
-        backoff_factor=2,  # waits 2s, 4s, 8s, 16s, 32s on transient drops
+        total=8,
+        connect=5,
+        read=8,
+        status=5,
+        backoff_factor=1,
         status_forcelist=[429, 500, 502, 503, 504],
         allowed_methods=["GET"],
     )
@@ -44,7 +49,7 @@ def download_json(output_path: str, max_records: int = 15000):
     while True:
         params = {
             "format": "json",
-            "pageSize": 500,  # lighter payload prevents RemoteDisconnected
+            "pageSize": PAGE_SIZE,
             "filter.advanced": FILTER_EXPR,
         }
         if page == 1:
@@ -52,7 +57,7 @@ def download_json(output_path: str, max_records: int = 15000):
         if page_token:
             params["pageToken"] = page_token
 
-        resp = session.get(BASE_URL, params=params, timeout=90)
+        resp = session.get(BASE_URL, params=params, timeout=REQUEST_TIMEOUT)
         resp.raise_for_status()
         payload = resp.json()
 
@@ -95,13 +100,13 @@ def download_csv(output_path: str, max_records: int = 15000):
         while True:
             params = {
                 "format": "csv",
-                "pageSize": 500,
+                "pageSize": PAGE_SIZE,
                 "filter.advanced": FILTER_EXPR,
             }
             if page_token:
                 params["pageToken"] = page_token
 
-            resp = session.get(BASE_URL, params=params, timeout=90)
+            resp = session.get(BASE_URL, params=params, timeout=REQUEST_TIMEOUT)
             resp.raise_for_status()
 
             reader = csv.reader(io.StringIO(resp.text))
