@@ -1,0 +1,5 @@
+phase,total_trials,completed_trials,terminated_trials,stopped_trials,termination_rate_pct,total_attrition_rate_pct
+PHASE2,9737,4013,1035,1501,10.63,15.42
+PHASE2/PHASE3,873,347,65,104,7.45,11.91
+PHASE3,4390,2239,372,531,8.47,12.1
+ALL PHASES (OVERALL),15000,6599,1472,2136,9.81,14.24

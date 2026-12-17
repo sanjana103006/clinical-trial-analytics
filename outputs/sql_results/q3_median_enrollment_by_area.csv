@@ -1,0 +1,18 @@
+therapeutic_area,trials_with_actual_duration,median_enrollment_days,median_enrollment_months
+Oncology,5603,1095.0,36.0
+Hematology,420,928.5,30.5
+Pediatrics & Rare/Genetic,338,861.0,28.3
+Neurology & Psychiatry,1475,800.0,26.3
+Immunology & Rheumatology,1016,731.0,24.0
+Obstetrics & Gynecology,220,730.0,24.0
+Cardiovascular,985,729.0,23.9
+Nephrology & Urology,325,694.0,22.8
+Other,1755,639.0,21.0
+Gastroenterology & Hepatology,387,638.0,21.0
+Respiratory,515,610.0,20.0
+Endocrinology & Metabolic,792,606.5,19.9
+Musculoskeletal & Pain,496,519.0,17.0
+Ophthalmology,249,511.0,16.8
+Infectious Diseases,1336,467.0,15.3
+Dermatology,356,450.5,14.8
+Healthy Volunteers & General,297,427.0,14.0

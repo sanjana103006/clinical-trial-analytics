@@ -1,0 +1,11 @@
+dropout_rank,therapeutic_area,trials_with_flow,avg_dropout_pct,pooled_dropout_pct
+1,Oncology,1259,40.4,48.25
+2,Pediatrics & Rare/Genetic,92,34.39,27.28
+3,Immunology & Rheumatology,327,28.32,30.42
+4,Hematology,133,26.66,20.96
+5,Neurology & Psychiatry,490,26.61,32.68
+6,Nephrology & Urology,79,26.08,29.68
+7,Dermatology,130,24.5,24.56
+8,Other,395,24.36,18.3
+9,Gastroenterology & Hepatology,97,23.38,17.74
+10,Obstetrics & Gynecology,40,23.03,28.0
